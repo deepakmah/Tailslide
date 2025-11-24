@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Exinent Youtube Shorts Extension
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Exinent_YoutubeShorts" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_ProductVideo"/>
+        </sequence>
+    </module>
+</config>

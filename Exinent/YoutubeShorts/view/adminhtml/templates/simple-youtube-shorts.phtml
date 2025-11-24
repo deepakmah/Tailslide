@@ -1,0 +1,137 @@
+<?php
+/**
+ * Exinent Youtube Shorts Extension - Simple Template
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+?>
+<script>
+require([
+    'jquery',
+    'Exinent_YoutubeShorts/js/instant-converter',
+    'domReady!'
+], function ($, instantConverter) {
+    'use strict';
+
+    // Simple YouTube Shorts URL patterns
+    var youtubeShortsPatterns = [
+        /^https?:\/\/(?:www\.)?youtube\.com\/shorts\/([a-zA-Z0-9_-]+)(\?.*)?$/i,
+        /^https?:\/\/youtu\.be\/shorts\/([a-zA-Z0-9_-]+)(\?.*)?$/i
+    ];
+
+    // Function to check if URL is YouTube Shorts
+    function isYoutubeShortsUrl(url) {
+        return youtubeShortsPatterns.some(function (pattern) {
+            return pattern.test(url);
+        });
+    }
+
+    // Function to convert Shorts URL to regular YouTube URL
+    function convertShortsToRegularUrl(shortsUrl) {
+        var videoId = null;
+        youtubeShortsPatterns.forEach(function (pattern) {
+            var matches = shortsUrl.match(pattern);
+            if (matches && matches[1]) {
+                videoId = matches[1];
+            }
+        });
+        
+        if (videoId) {
+            return 'https://www.youtube.com/watch?v=' + videoId;
+        }
+        return null;
+    }
+
+    // Main conversion function
+    function convertYoutubeShortsUrl($field) {
+        var originalUrl = $field.val();
+        
+        if (originalUrl && isYoutubeShortsUrl(originalUrl)) {
+            var convertedUrl = convertShortsToRegularUrl(originalUrl);
+            if (convertedUrl) {
+                $field.val(convertedUrl);
+                
+                // Show success message
+                var $container = $field.closest('.admin__field-control');
+                var $message = $container.find('.shorts-conversion-message');
+                
+                if ($message.length === 0) {
+                    $message = $('<div class="shorts-conversion-message" style="margin-top: 5px; padding: 8px; background: #e8f5e8; border-left: 4px solid #4caf50; color: #2e7d32; font-size: 12px;"></div>');
+                    $field.after($message);
+                }
+                
+                $message.html('✅ YouTube Shorts URL converted successfully!<br>New URL: ' + convertedUrl);
+                
+                console.log('YouTube Shorts URL converted:', originalUrl, '->', convertedUrl);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Initialize when document is ready
+    $(document).ready(function () {
+        
+        // IMMEDIATE CONVERSION: Convert URLs as soon as they're entered
+        $(document).on('input blur paste', 'input[name*="video_url"], input[data-role="video-url"]', function () {
+            var $field = $(this);
+            setTimeout(function() {
+                convertYoutubeShortsUrl($field);
+            }, 100);
+        });
+        
+        // Convert URLs when "Get Video Information" button is clicked
+        $(document).on('click', 'button:contains("Get Video Information"), [data-action="get-video-information"], .get-video-information', function (e) {
+            console.log('Get Video Information clicked - checking for Shorts URLs...');
+            
+            var $button = $(this);
+            var $container = $button.closest('.admin__field-control, form, .modal-content, .admin__field');
+            var $urlField = $container.find('input[name*="video_url"], input[data-role="video-url"]').first();
+            
+            if ($urlField.length > 0) {
+                convertYoutubeShortsUrl($urlField);
+                
+                // Force a small delay to ensure conversion happens before validation
+                setTimeout(function() {
+                    // Trigger the original click if needed
+                }, 200);
+            }
+        });
+        
+        // INTERCEPT FORM VALIDATION: Override any validation functions
+        if (window.MediabrowserUtility && window.MediabrowserUtility.openDialog) {
+            var originalOpenDialog = window.MediabrowserUtility.openDialog;
+            window.MediabrowserUtility.openDialog = function() {
+                // Convert all URLs before opening dialog
+                $('input[name*="video_url"]').each(function () {
+                    convertYoutubeShortsUrl($(this));
+                });
+                return originalOpenDialog.apply(this, arguments);
+            };
+        }
+        
+        // Also convert on form submit as backup
+        $(document).on('submit', 'form', function (e) {
+            $(this).find('input[name*="video_url"]').each(function () {
+                convertYoutubeShortsUrl($(this));
+            });
+        });
+        
+        // Show helpful message for video URL fields
+        $(document).on('focus', 'input[name*="video_url"]', function () {
+            var $field = $(this);
+            var $container = $field.closest('.admin__field-control');
+            
+            if (!$container.find('.youtube-shorts-info').length) {
+                var $info = $('<div class="youtube-shorts-info" style="margin-top: 5px; padding: 5px; background: #f0f8ff; border-left: 3px solid #2196f3; font-size: 11px; color: #666;">📺 YouTube Shorts URLs are supported! They will be automatically converted as you type.</div>');
+                $field.after($info);
+            }
+        });
+        
+        console.log('YouTube Shorts Extension loaded successfully!');
+    });
+});
+</script>

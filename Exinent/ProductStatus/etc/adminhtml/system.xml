@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="productstatus" translate="label" sortOrder="900" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Status Log</label>
+            <tab>general</tab>
+            <resource>Exinent_ProductStatus::config</resource>
+            <group id="status_summary" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Status Summary</label>
+                <field id="summary" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Last 10 Cron Records</label>
+                    <frontend_model>Exinent\ProductStatus\Block\Adminhtml\System\Config\StatusSummary</frontend_model>
+                </field>
+            </group>
+            <group id="status_changes" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Recent Status Changes</label>
+                <field id="changes" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Last 10 Product Status Changes</label>
+                    <frontend_model>Exinent\ProductStatus\Block\Adminhtml\System\Config\LogGrid</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

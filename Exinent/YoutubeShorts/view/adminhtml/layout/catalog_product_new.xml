@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Exinent Youtube Shorts Extension
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Exinent_YoutubeShorts::css/youtube-shorts.css"/>
+    </head>
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="Magento\Framework\View\Element\Template" template="Exinent_YoutubeShorts::simple-youtube-shorts.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

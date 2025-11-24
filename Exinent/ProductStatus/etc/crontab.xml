@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/crontab.xsd">
+    <group id="default">
+        <!-- Disabled: Using system crontab instead -->
+        <!--
+        <job name="exinent_product_status_cron" instance="Exinent\ProductStatus\Cron\ProductStatusLogger" method="execute">
+            <schedule>*/10 * * * *</schedule>
+        </job>
+        -->
+    </group>
+</config>

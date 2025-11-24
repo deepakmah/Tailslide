@@ -1,0 +1,104 @@
+/**
+ * Exinent Youtube Shorts Extension
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+
+/* YouTube Shorts validation styling */
+.youtube-shorts-help {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-left: 4px solid #007bdb;
+    border-radius: 4px;
+    display: none;
+}
+
+.youtube-shorts-help strong {
+    color: #333;
+}
+
+.youtube-shorts-help em {
+    color: #666;
+    font-style: italic;
+}
+
+/* Video URL field enhancements */
+.admin__control-textarea[data-role="video-url"] {
+    min-height: 40px;
+}
+
+/* Message styling for video URL validation */
+.video-url-messages {
+    margin-top: 5px;
+}
+
+.video-url-messages .message {
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+}
+
+.video-url-messages .message-error {
+    background-color: #ffebee;
+    border-left: 4px solid #f44336;
+    color: #c62828;
+}
+
+.video-url-messages .message-notice {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    color: #1565c0;
+}
+
+.video-url-messages .message-success {
+    background-color: #e8f5e8;
+    border-left: 4px solid #4caf50;
+    color: #2e7d32;
+}
+
+/* Enhanced video preview for shorts */
+.admin__field-control .video-preview-container {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fafafa;
+}
+
+.admin__field-control .video-preview-container.shorts-video {
+    border-left: 4px solid #ff4444;
+}
+
+.admin__field-control .video-preview-container .video-type-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.admin__field-control .video-preview-container.shorts-video .video-type-label {
+    color: #ff4444;
+}
+
+/* Gallery enhancements for video items */
+.admin__control-gallery .item.video-item {
+    position: relative;
+}
+
+.admin__control-gallery .item.video-item.shorts-video::before {
+    content: "SHORTS";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff4444;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 3px;
+    z-index: 10;
+}

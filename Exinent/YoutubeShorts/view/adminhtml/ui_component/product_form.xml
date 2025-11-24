@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Exinent Youtube Shorts Extension
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="product-details">
+        <container name="container_video_url_help" component="Magento_Ui/js/form/components/html" sortOrder="150">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="content" xsi:type="string"><![CDATA[
+                        <div class="admin__field-note">
+                            <strong>Supported Video URL formats:</strong><br>
+                            • Regular YouTube: https://www.youtube.com/watch?v=VIDEO_ID<br>
+                            • YouTube Short: https://www.youtube.com/shorts/VIDEO_ID<br>
+                            • YouTube Short: https://youtu.be/shorts/VIDEO_ID<br>
+                            <em>Note: YouTube Shorts URLs will be automatically converted for compatibility.</em>
+                        </div>
+                    ]]></item>
+                    <item name="additionalClasses" xsi:type="string">youtube-shorts-help</item>
+                </item>
+            </argument>
+        </container>
+    </fieldset>
+</form>

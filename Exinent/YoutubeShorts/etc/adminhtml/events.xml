@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Exinent Youtube Shorts Extension - Simple Version
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Simple observer to convert URLs in requests -->
+    <event name="controller_action_predispatch">
+        <observer name="exinent_youtube_shorts_convert_urls" instance="Exinent\YoutubeShorts\Observer\ConvertShortsUrlObserver" />
+    </event>
+</config>

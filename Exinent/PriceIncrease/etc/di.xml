@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Keep your existing plugin -->
+    <type name="Magento\Catalog\Model\Product\Type\Price">
+        <plugin name="exinent_priceincrease_price_plugin" type="Exinent\PriceIncrease\Plugin\ProductFinalPricePlugin" sortOrder="10"/>
+    </type>
+
+    <!-- NEW: hook into catalog price rendering -->
+    <type name="Magento\Catalog\Pricing\Price\FinalPrice">
+        <plugin name="exinent_priceincrease_finalprice_plugin" type="Exinent\PriceIncrease\Plugin\CatalogFinalPricePlugin" sortOrder="10"/>
+    </type>
+</config>

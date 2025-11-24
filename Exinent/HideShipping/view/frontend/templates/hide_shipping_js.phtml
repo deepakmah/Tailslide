@@ -1,0 +1,10 @@
+<script type="text/javascript">
+    require(['jquery', 'domReady!'], function ($) {
+        $(document).ready(function () {
+            setTimeout(function () {
+                $('.onestepcheckout-index-index .table-checkout-shipping-method tbody tr td.col-method input[type="radio"]:checked')
+                    .trigger('click');
+            }, 500); // Small delay to ensure elements are loaded
+        });
+    });
+</script>

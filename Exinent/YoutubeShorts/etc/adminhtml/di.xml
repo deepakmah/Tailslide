@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Exinent Youtube Shorts Extension - Simple Version
+ * 
+ * @category  Exinent
+ * @package   Exinent_YoutubeShorts
+ * @author    Exinent LLC
+ * @copyright Copyright (c) 2024 Exinent LLC
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Only keep the Media Helper plugin for basic URL processing -->
+    <type name="Magento\ProductVideo\Helper\Media">
+        <plugin name="exinent_youtube_shorts_media_helper" type="Exinent\YoutubeShorts\Plugin\MediaHelperPlugin" sortOrder="100"/>
+    </type>
+</config>

@@ -1,0 +1,28 @@
+{
+    "name": "exinent/magento2-youtube-shorts",
+    "description": "Magento 2 extension to support YouTube Shorts URLs in product videos",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Exinent LLC",
+            "email": "support@exinent.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.3.0",
+        "magento/framework": ">=102.0.0",
+        "magento/module-catalog": ">=103.0.0",
+        "magento/module-product-video": ">=100.3.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Exinent\\YoutubeShorts\\": ""
+        }
+    },
+    "minimum-stability": "stable"
+}

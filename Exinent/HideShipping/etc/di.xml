@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Shipping\Model\Rate\Result">
+        <plugin name="exinent_hide_shipping_plugin" type="Exinent\HideShipping\Plugin\Result" />
+    </type>
+    <type name="Exinent\HideShipping\Plugin\Result">
+        <arguments>
+            <argument name="categoryCollectionFactory" xsi:type="object">Magento\Catalog\Model\ResourceModel\Category\CollectionFactory</argument>
+        </arguments>
+    </type>
+</config>
